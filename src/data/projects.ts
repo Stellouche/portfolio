@@ -3,6 +3,7 @@ import home from "../../public/images/projects/datalens/home.png";
 import before from "../../public/images/projects/datalens/analysis-before.png";
 import preview from "../../public/images/projects/datalens/cleaning-preview.png";
 import after from "../../public/images/projects/datalens/analysis-after.png";
+import seleneHome from "../../public/images/projects/selene/home.png";
 import { opsBoard } from "./opsboard";
 import { grindelwald } from "./grindelwald";
 
@@ -74,4 +75,32 @@ export const projects: readonly Project[] = [
   },
   opsBoard,
   grindelwald,
+];
+
+type ProjectCard = Pick<Project, "slug" | "title" | "featuredTools" | "screenshots" | "demo"> & {
+  repository?: string;
+  detailSlug?: string;
+  copy: Record<keyof Project["copy"], { summary: string; demoLabel?: string }>;
+};
+
+export const projectCards: readonly ProjectCard[] = [
+  {
+    slug: "selene",
+    title: "Sélène",
+    repository: "https://github.com/Stellouche/selene",
+    demo: "https://selene-ruby.vercel.app/",
+    featuredTools: ["Next.js", "React", "TypeScript"],
+    screenshots: [{ image: seleneHome, caption: { en: "Sélène lunar observatory", fr: "Observatoire lunaire de Sélène" } }],
+    copy: {
+      en: {
+        summary: "An interactive experience for exploring the eight phases of the Moon, available in French and English.",
+        demoLabel: "View live project",
+      },
+      fr: {
+        summary: "Une expérience interactive pour explorer les huit phases de la Lune, disponible en français et en anglais.",
+        demoLabel: "Voir le projet",
+      },
+    },
+  },
+  ...projects.map((project) => ({ ...project, detailSlug: project.slug })),
 ];
