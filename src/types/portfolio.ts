@@ -21,16 +21,20 @@ export type Project = {
   slug: string;
   title: string;
   repository: string;
+  demo?: string;
   featuredTools: readonly string[];
   frontend: readonly string[];
-  backend: readonly string[];
+  backend?: readonly string[];
+  storage?: readonly string[];
   screenshots: readonly [{ image: StaticImageData; caption: Record<Language, string> }, ...{ image: StaticImageData; caption: Record<Language, string> }[]];
   copy: Record<Language, {
     summary: string;
     introduction: string;
     problem: string;
+    objectiveLabel?: string;
     features: readonly string[];
     userExperience?: readonly string[];
+    galleryNote?: string;
     architecture: string;
   }>;
 };

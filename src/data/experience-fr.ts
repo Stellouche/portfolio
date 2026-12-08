@@ -2,7 +2,7 @@ import type { ExperienceEntry } from "@/types/portfolio";
 
 export const experienceFrench: Readonly<Record<string, Pick<ExperienceEntry, "title" | "location" | "introduction" | "responsibilities">>> = {
   "2025-09": {
-    title: "Développeuse logiciel — Applications métier et ERP",
+    title: "Développeuse de logiciels — Applications métier et ERP",
     location: "À distance · Roumanie",
     introduction: "Développement et amélioration continue d’un ERP en production utilisé par environ 5 000 personnes dans les domaines des ressources humaines, de la paie, de la planification, de la facturation, des achats, des opérations clients et de l’hôtellerie.",
     responsibilities: [
@@ -15,7 +15,7 @@ export const experienceFrench: Readonly<Record<string, Pick<ExperienceEntry, "ti
     ],
   },
   "2023-08": {
-    title: "Développeuse logiciel en alternance — ERP et applications métier",
+    title: "Développeuse de logiciels en alternance — ERP et applications métier",
     location: "France",
     introduction: "Alternance de deux ans en développement logiciel, consacrée à la maintenance et à l’amélioration d’un ERP interne en milieu professionnel.",
     responsibilities: [

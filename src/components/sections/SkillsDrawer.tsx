@@ -1,5 +1,5 @@
 import { ui, type Language } from "@/data/language";
-import { Ellipsis } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import SideDrawer from "@/components/ui/SideDrawer";
 
@@ -9,8 +9,8 @@ export default function SkillsDrawer({ children, language }: { children: ReactNo
       id="technical-skills"
       title={ui[language].technical}
       triggerLabel={ui[language].showSkills}
-      triggerContent={<Ellipsis size={22} aria-hidden="true" />}
-      triggerClassName="skills-more"
+      triggerContent={<>{ui[language].showSkills} <ArrowUpRight size={17} aria-hidden="true" /></>}
+      triggerClassName="skills-more button button--outline"
       closeLabel={ui[language].closeSkills}
     >
       {children}

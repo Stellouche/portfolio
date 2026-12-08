@@ -32,7 +32,7 @@ export default function ProjectGallery({ screenshots, language }: {
                 dialog.current?.showModal();
                 close.current?.focus();
               }}>
-              <Image src={image} alt="" sizes="(max-width: 760px) 100vw, (max-width: 1220px) 50vw, 600px" />
+              <Image src={image} alt="" sizes="(max-width: 760px) 100vw, (max-width: 1220px) 50vw, 600px" quality={92} />
               <Maximize2 className="gallery-expand" size={18} aria-hidden="true" />
             </button>
             <figcaption>{caption}</figcaption>

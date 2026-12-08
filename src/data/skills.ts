@@ -1,47 +1,42 @@
-export const featuredSkills = [
-  "VB.NET", ".NET", "SQL Server", "Metabase", "Next.js", "TypeScript", "React", "Tailwind CSS",
+export const skillGroups = [
+  {
+    id: "frontend", title: { en: "Frontend", fr: "Frontend" },
+    featured: ["React", "Next.js", "Vue.js", "TypeScript", "JavaScript", "Tailwind CSS"],
+    additional: ["HTML5", "CSS3"],
+  },
+  {
+    id: "backend", title: { en: "Backend & Software", fr: "Backend et logiciels" },
+    featured: ["VB.NET", ".NET Framework", "WinForms", "Python", "FastAPI", "REST APIs"],
+    additional: [".NET", "C#", "Java", "PHP", "JavaFX"],
+  },
+  {
+    id: "databases", title: { en: "Databases & Data", fr: "Bases de données et traitement des données" },
+    featured: ["SQL Server", "T-SQL", "PostgreSQL", "MySQL", "Stored procedures", "SQL optimization"],
+    additional: ["database design", "schema design", "transactions", "data imports/exports"],
+  },
+  {
+    id: "tools", title: { en: "Tools & Systems", fr: "Outils et systèmes" },
+    featured: ["Git", "Visual Studio", "VS Code", "SSMS", "Metabase", "Docker"],
+    additional: ["GitHub", "GitLab", "mRemoteNG", "TeamViewer", "FileZilla", "phpMyAdmin", "Windows", "Linux", "IntelliJ IDEA", "Eclipse", "Figma"],
+  },
+  {
+    id: "practices", title: { en: "Working Practices", fr: "Pratiques professionnelles" },
+    featured: [],
+    additional: ["Requirements analysis", "object-oriented programming", "code review", "debugging", "incident resolution", "user training and technical support"],
+  },
 ] as const;
 
-type SkillGroup = {
-  id: "languages" | "databases" | "tools" | "practices";
-  title: string;
-  items: readonly string[];
-};
-
-export const skillGroups: readonly SkillGroup[] = [
-  {
-    id: "languages",
-    title: "Languages & Frameworks",
-    items: [
-      "VB.NET", ".NET Framework", "WinForms", "C#", "Python", "JavaScript", "TypeScript", "React",
-      "Vue.js", "Next.js", "Tailwind CSS", "HTML5", "CSS3", "Java", "PHP", "JavaFX",
-    ],
-  },
-  {
-    id: "databases",
-    title: "Databases & APIs",
-    items: [
-      "SQL Server", "T-SQL", "MySQL", "database design", "schema design", "stored procedures",
-      "SQL optimization", "transactions", "data imports/exports", "REST APIs",
-    ],
-  },
-  {
-    id: "tools",
-    title: "Tools & Systems",
-    items: [
-      "Visual Studio", "VS Code", "SSMS", "Git", "GitHub", "GitLab", "Metabase", "mRemoteNG",
-      "TeamViewer", "FileZilla", "phpMyAdmin", "Windows", "Linux", "IntelliJ IDEA", "Eclipse", "Figma",
-    ],
-  },
-  {
-    id: "practices",
-    title: "Working Practices",
-    items: [
-      "Requirements analysis", "object-oriented programming", "code review", "debugging",
-      "incident resolution", "user training and technical support",
-    ],
-  },
-];
+export const softSkills = [
+  { en: "Problem-solving", fr: "Résolution de problèmes" },
+  { en: "Adaptability", fr: "Adaptabilité" },
+  { en: "Team collaboration", fr: "Travail en équipe" },
+  { en: "Autonomy", fr: "Autonomie" },
+  { en: "Communication", fr: "Communication" },
+  { en: "Business understanding", fr: "Compréhension des besoins métiers" },
+  { en: "Analytical thinking", fr: "Esprit d’analyse" },
+  { en: "Attention to detail", fr: "Rigueur et souci du détail" },
+  { en: "Knowledge sharing", fr: "Transmission des connaissances" },
+] as const;
 
 export const skillLogos: Readonly<Partial<Record<string, string>>> = {
   "VB.NET": "visualbasic",
@@ -87,16 +82,9 @@ export const focusAreas: readonly { label: string; symbol: string }[] = [
 ];
 
 
-export const frenchSkillGroups = {
-  languages: "Langages et frameworks",
-  databases: "Bases de données et API",
-  tools: "Outils et systèmes",
-  practices: "Pratiques professionnelles",
-};
-
 export const frenchSkills: Readonly<Record<string, string>> = {
   "database design": "Conception de bases de données", "schema design": "Conception de schémas",
-  "stored procedures": "Procédures stockées", "SQL optimization": "Optimisation SQL",
+  "Stored procedures": "Procédures stockées", "SQL optimization": "Optimisation SQL",
   "data imports/exports": "Import et export de données", "REST APIs": "API REST",
   "Requirements analysis": "Analyse des besoins", "object-oriented programming": "Programmation orientée objet",
   "code review": "Revue de code", debugging: "Débogage", "incident resolution": "Résolution d’incidents",

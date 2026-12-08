@@ -1,11 +1,12 @@
 import { ui, type Language } from "@/data/language";
-import { CodeXml, Database, Monitor, Workflow, type LucideIcon } from "lucide-react";
+import { BookOpen, BriefcaseBusiness, CodeXml, Database, GitBranch, ListChecks, MessageCircle, Monitor, Puzzle, ScanSearch, Target, UsersRound, Workflow, type LucideIcon } from "lucide-react";
 import Image from "next/image";
-import { featuredSkills, frenchSkillGroups, frenchSkills, skillGroups, skillLogos } from "@/data/skills";
+import { frenchSkills, skillGroups, skillLogos, softSkills } from "@/data/skills";
 import SectionHeading from "@/components/ui/SectionHeading";
 import SkillsDrawer from "./SkillsDrawer";
 
-const groupIcons = { languages: CodeXml, databases: Database, tools: Monitor, practices: Workflow };
+const groupIcons = { frontend: Monitor, backend: CodeXml, databases: Database, tools: GitBranch, practices: Workflow };
+const softSkillIcons = [Puzzle, Workflow, UsersRound, Target, MessageCircle, BriefcaseBusiness, ScanSearch, ListChecks, BookOpen] as const;
 
 function SkillLabel({ label, language, fallback: Icon = CodeXml }: { label: string; language: Language; fallback?: LucideIcon }) {
   const logo = skillLogos[label];
@@ -28,23 +29,37 @@ export default function Skills({ language }: { language: Language }) {
   return (
     <section id="skills" tabIndex={-1} aria-labelledby="skills-title">
       <SectionHeading id="skills-title">{ui[language].skills}</SectionHeading>
-      <ul className="featured-skills">
-        {featuredSkills.map((label) => (
-          <li className="featured-skill" key={label}><SkillLabel language={language} label={label} /></li>
+      <div className="featured-skill-groups">
+        {skillGroups.filter(({ featured }) => featured.length).map(({ id, title, featured }) => (
+          <div className="featured-skill-group" key={id}>
+            <h3>{title[language]}</h3>
+            <ul className="featured-skills">
+              {featured.map((label) => <li className="featured-skill" key={label}><SkillLabel language={language} label={label} fallback={groupIcons[id]} /></li>)}
+            </ul>
+          </div>
         ))}
-        <li className="skills-drawer-entry">
+      </div>
+      <div className="skills-drawer-entry">
           <SkillsDrawer language={language}>
-            {skillGroups.map(({ id, title, items }) => (
+            {skillGroups.map(({ id, title, featured, additional }) => (
               <section className="technical-skills-group" key={id} aria-labelledby={`skill-group-${id}`}>
-                <h3 id={`skill-group-${id}`}>{language === "fr" ? frenchSkillGroups[id] : title}</h3>
+                <h3 id={`skill-group-${id}`}>{title[language]}</h3>
                 <ul className="technical-skills-grid">
-                  {items.map((label) => <li key={label}><SkillLabel language={language} label={label} fallback={groupIcons[id]} /></li>)}
+                  {[...featured, ...additional].map((label) => <li key={label}><SkillLabel language={language} label={label} fallback={groupIcons[id]} /></li>)}
                 </ul>
               </section>
             ))}
           </SkillsDrawer>
-        </li>
-      </ul>
+      </div>
+      <div className="soft-skills">
+        <h3>{language === "fr" ? "Compétences comportementales" : "Soft Skills"}</h3>
+        <ul className="featured-skills">
+          {softSkills.map((skill, index) => {
+            const Icon = softSkillIcons[index];
+            return <li key={skill.en}><Icon size={18} aria-hidden="true" />{skill[language]}</li>;
+          })}
+        </ul>
+      </div>
     </section>
   );
 }

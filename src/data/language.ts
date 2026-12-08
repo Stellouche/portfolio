@@ -23,10 +23,12 @@ export function navigationLinks(language: Language): PublicLink[] {
 
 export const ui = {
   en: {
+    fullStackDeveloper: "Full-Stack Developer.", portraitAlt: "Portrait of Stella Petrescu",
+    yearsOfExperience: "years of experience", softwareDevelopment: "Software development", remote: "Remote",
     skip: "Skip to content", navigation: "Main navigation", openMenu: "Open navigation", closeMenu: "Close navigation",
-    language: "Site language", light: "Switch to light theme", dark: "Switch to dark theme", top: "Back to top",
+    language: "Site language", top: "Back to top",
     contact: "Contact me", about: "About me", projects: "View my projects", skills: "Skills",
-    technical: "Technical Skills", showSkills: "Show all technical skills", closeSkills: "Close technical skills",
+    technical: "Technical Skills", showSkills: "View all technical skills", closeSkills: "Close technical skills",
     experience: "Experience", present: "Present", details: "View details", closeExperience: "Close experience details",
     responsibilities: "Key responsibilities", tools: "Technologies & tools",
     together: "Let’s work together.", invitation: "Have a project, an opportunity or a question? I’d love to hear from you.",
@@ -40,13 +42,15 @@ export const ui = {
     nextImage: "Next screenshot", gallery: "Screenshot viewer",
   },
   fr: {
+    fullStackDeveloper: "Développeuse full-stack.", portraitAlt: "Portrait de Stella Petrescu",
+    yearsOfExperience: "années d’expérience", softwareDevelopment: "Développement logiciel", remote: "Télétravail",
     skip: "Aller au contenu", navigation: "Navigation principale", openMenu: "Ouvrir le menu", closeMenu: "Fermer le menu",
-    language: "Langue du site", light: "Passer au thème clair", dark: "Passer au thème sombre", top: "Retour en haut",
+    language: "Langue du site", top: "Retour en haut",
     contact: "Me contacter", about: "À propos", projects: "Voir mes projets", skills: "Compétences",
     technical: "Compétences techniques", showSkills: "Voir toutes les compétences techniques", closeSkills: "Fermer les compétences techniques",
     experience: "Expérience", present: "Aujourd’hui", details: "Voir les détails", closeExperience: "Fermer les détails de l’expérience",
     responsibilities: "Principales responsabilités", tools: "Technologies et outils",
-    together: "Travaillons ensemble.", invitation: "Un projet, une opportunité ou une question ? Écrivez-moi.",
+    together: "Travaillons ensemble.", invitation: "Un projet, une opportunité ou une question\u00a0? Écrivez-moi.",
     contactTitle: "Contactez-moi.",
     contactIntro: "Vous souhaitez parler d’un projet ou d’une opportunité en développement logiciel ? Je serais ravie d’en discuter avec vous.",
     email: "Adresse e-mail", copy: "Copier l’adresse", copied: "Adresse e-mail copiée.",

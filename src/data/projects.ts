@@ -3,40 +3,19 @@ import home from "../../public/images/projects/datalens/home.png";
 import before from "../../public/images/projects/datalens/analysis-before.png";
 import preview from "../../public/images/projects/datalens/cleaning-preview.png";
 import after from "../../public/images/projects/datalens/analysis-after.png";
-import dashboard from "../../public/images/projects/opsboard/dashboard.png";
-
-export const opsBoard = {
-  title: "OpsBoard",
-  repository: "https://github.com/Stellouche/opsboard",
-  demo: "https://opsboard-nu.vercel.app/",
-  screenshot: dashboard,
-  featuredTools: ["Vue 3", "TypeScript", "Vite", "IndexedDB"],
-  copy: {
-    en: {
-      summary: "An operations management demo for tracking requests, assigning them to teams and monitoring workloads. The bilingual interface includes light and dark themes, and data is stored locally in the browser.",
-      screenshotAlt: "OpsBoard dashboard in dark mode",
-      demoLabel: "Live Demo",
-    },
-    fr: {
-      summary: "Une application de démonstration pour suivre les demandes opérationnelles, les attribuer aux équipes et visualiser leur charge de travail. L’interface bilingue propose deux thèmes et conserve les données dans le navigateur.",
-      screenshotAlt: "Tableau de bord OpsBoard en mode sombre",
-      demoLabel: "Démo en ligne",
-    },
-  },
-} as const;
+import { opsBoard } from "./opsboard";
+import { grindelwald } from "./grindelwald";
 
 export const projectLabels = {
   en: {
-    selected: "Projects", back: "Back to projects", github: "View on GitHub",
+    selected: "Projects", back: "Back to projects", github: "View on GitHub", demo: "Live Demo",
     problem: "The problem", features: "Main features", userExperience: "User experience", screenshots: "Screenshots",
-    galleryNote: "The analysis and cleaning screens use the fictional invoice dataset.",
-    stack: "Technical stack", frontend: "Frontend", backend: "Backend", architecture: "Architecture",
+    stack: "Technical stack", storage: "Local storage", frontend: "Frontend", backend: "Backend", architecture: "Architecture",
   },
   fr: {
-    selected: "Projets", back: "Retour aux projets", github: "Voir sur GitHub",
+    selected: "Projets", back: "Retour aux projets", github: "Voir sur GitHub", demo: "Démo en ligne",
     problem: "Le problème", features: "Fonctionnalités principales", userExperience: "Expérience utilisateur", screenshots: "Captures d’écran",
-    galleryNote: "Les écrans d’analyse et de nettoyage montrent le jeu de données fictif de factures.",
-    stack: "Technologies", frontend: "Interface", backend: "API", architecture: "Architecture",
+    stack: "Technologies", storage: "Stockage local", frontend: "Interface", backend: "API", architecture: "Architecture",
   },
 } as const;
 
@@ -56,6 +35,7 @@ export const projects: readonly Project[] = [
     ],
     copy: {
       en: {
+        galleryNote: "The analysis and cleaning screens use the fictional invoice dataset.",
         summary: "Inspect, clean and export tabular data from CSV and Excel files.",
         introduction: "DataLens is a bilingual application for inspecting and cleaning tabular data. Import a CSV or select a worksheet from an XLSX file, review data quality issues, and export the corrected table.",
         problem: "Duplicates, missing values and inconsistent formats can get in the way of analysing a spreadsheet. DataLens brings those issues into one view and lets you see the impact of a correction before applying it.",
@@ -73,8 +53,9 @@ export const projects: readonly Project[] = [
         architecture: "The React interface uses a typed API client and shared English and French dictionaries. In the local development setup, Vite proxies API requests to FastAPI. The API reads CSV with Python’s CSV module and XLSX with openpyxl, and keeps working sessions in memory. The processing layer applies corrections to immutable tables. Stable row and column IDs keep edits consistent, and revision checks reject changes based on outdated data.",
       },
       fr: {
+        galleryNote: "Les écrans d’analyse et de nettoyage montrent le jeu de données fictif de factures.",
         summary: "Analyser, nettoyer et exporter des données tabulaires issues de fichiers CSV et Excel.",
-        introduction: "DataLens est une application bilingue d’analyse et de nettoyage de données tabulaires. Importez un CSV ou sélectionnez une feuille d’un fichier XLSX pour examiner la qualité des données, puis exporter le tableau corrigé.",
+        introduction: "DataLens est une application bilingue d’analyse et de nettoyage de données tabulaires. Importez un fichier CSV ou sélectionnez une feuille d’un fichier XLSX, vérifiez la qualité des données, puis exportez le tableau corrigé.",
         problem: "Les doublons, les valeurs manquantes et les formats incohérents compliquent l’analyse d’un tableur. DataLens rassemble ces anomalies dans une même vue et permet de mesurer l’effet d’une correction avant de l’appliquer.",
         features: [
           "Rechercher et filtrer les doublons, les valeurs manquantes ou les incohérences de type probables dans un aperçu paginé. Consulter le taux de remplissage et les statistiques par colonne, ou modifier une cellule directement.",
@@ -91,5 +72,6 @@ export const projects: readonly Project[] = [
       },
     },
   },
+  opsBoard,
+  grindelwald,
 ];
-

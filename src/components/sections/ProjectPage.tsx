@@ -31,6 +31,11 @@ export default function ProjectPage({ slug, language }: { slug: string; language
   const project = findProject(slug);
   const labels = projectLabels[language];
   const copy = project.copy[language];
+  const toolGroups = [
+    { label: labels.frontend, tools: project.frontend },
+    { label: labels.backend, tools: project.backend },
+    { label: labels.storage, tools: project.storage },
+  ];
 
   return (
     <div className="site-shell" lang={language}>
@@ -43,13 +48,18 @@ export default function ProjectPage({ slug, language }: { slug: string; language
         <header className="project-page-header">
           <h1 id="project-introduction" tabIndex={-1}>{project.title}</h1>
           <p>{copy.introduction}</p>
-          <a className="button button--primary" href={project.repository} target="_blank" rel="noopener noreferrer">
-            {labels.github} <ArrowUpRight size={17} aria-hidden="true" />
-          </a>
+          <div className="project-page-actions">
+            <a className={`button button--${project.demo ? "outline" : "primary"}`} href={project.repository} target="_blank" rel="noopener noreferrer">
+              {labels.github} <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+            {project.demo && <a className="button button--primary" href={project.demo} target="_blank" rel="noopener noreferrer">
+              {labels.demo} <ArrowUpRight size={17} aria-hidden="true" />
+            </a>}
+          </div>
         </header>
         <div className="project-page-overview">
           <section aria-labelledby="project-problem">
-            <SectionHeading id="project-problem">{labels.problem}</SectionHeading>
+            <SectionHeading id="project-problem">{copy.objectiveLabel ?? labels.problem}</SectionHeading>
             <p>{copy.problem}</p>
           </section>
           <section aria-labelledby="project-features">
@@ -65,18 +75,18 @@ export default function ProjectPage({ slug, language }: { slug: string; language
         )}
         <section aria-labelledby="project-screenshots">
           <SectionHeading id="project-screenshots">{labels.screenshots}</SectionHeading>
-          <p className="project-gallery-note">{labels.galleryNote}</p>
+          {copy.galleryNote && <p className="project-gallery-note">{copy.galleryNote}</p>}
           <ProjectGallery language={language} screenshots={project.screenshots.map(({ image, caption }) => ({ image, caption: caption[language] }))} />
         </section>
         <div className="project-page-overview">
           <section aria-labelledby="project-stack">
             <SectionHeading id="project-stack">{labels.stack}</SectionHeading>
-            {[{ label: labels.frontend, tools: project.frontend }, { label: labels.backend, tools: project.backend }].map(({ label, tools }) => (
+            {toolGroups.map(({ label, tools }) => tools?.length ? (
               <div className="project-stack-group" key={label}>
                 <h3>{label}</h3>
                 <ul className="skill-list">{tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
               </div>
-            ))}
+            ) : null)}
           </section>
           <section aria-labelledby="project-architecture">
             <SectionHeading id="project-architecture">{labels.architecture}</SectionHeading>

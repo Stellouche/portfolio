@@ -1,9 +1,5 @@
-import heroImage from "../../public/images/hero/hero-desktop.png";
-import portraitImage from "../../public/images/about/about-portrait.png";
-import sakuraImage from "../../public/images/decorations/decoration-sakura.png";
-import mapleImage from "../../public/images/decorations/decoration-maple.png";
-import petalsImage from "../../public/images/decorations/decoration-petals.png";
-import type { Artwork, PublicLink } from "@/types/portfolio";
+import portrait from "../../public/images/hero/stella-petrescu.png";
+import type { PublicLink } from "@/types/portfolio";
 
 export const portfolio = {
   title: "Developer Portfolio",
@@ -19,10 +15,10 @@ export const portfolio = {
 };
 
 export const portfolioFrench = {
-  role: "Développeuse logiciel",
+  role: "Développeuse de logiciels",
   heroIntroduction: "Je développe et améliore des logiciels qui répondent à des problèmes concrets, simplifient le travail quotidien et rendent la technologie plus utile.",
   about: [
-    "Je suis développeuse logiciel full-stack et j’ai plus de trois ans d’expérience dans le développement et l’amélioration d’applications métier.",
+    "Je suis développeuse full-stack et je développe et améliore des applications métier depuis plus de trois ans.",
     "Mon travail va au-delà du code. Je développe de nouvelles fonctionnalités, je conçois et exploite des bases de données, je résous des problèmes techniques et je collabore directement avec les utilisateurs pour transformer leurs besoins en solutions concrètes.",
     "J’aime comprendre le fonctionnement des systèmes, améliorer les applications existantes et m’adapter à de nouvelles technologies et à de nouveaux environnements. Mon objectif est de créer des logiciels fiables et utiles qui facilitent le travail au quotidien.",
   ],
@@ -32,7 +28,7 @@ export const frenchFocusAreas: Readonly<Record<string, string>> = {
   Development: "Développement",
   Databases: "Bases de données",
   "Business applications": "Applications métier",
-  "Data & Reporting": "Données et reporting",
+  "Data & Reporting": "Données et rapports",
   Infrastructure: "Infrastructure",
 };
 
@@ -44,11 +40,4 @@ export const contact: { email: string; profiles: readonly (PublicLink & { label:
   ],
 };
 
-export const artwork = {
-  hero: { src: heroImage, alt: "Illustration of Stella at her laptop with her two dogs" },
-  portrait: { src: portraitImage, alt: "Illustrated portrait of Stella wearing headphones amid cherry blossoms" },
-  sakura: { src: sakuraImage, alt: "" },
-  maple: { src: mapleImage, alt: "" },
-  petals: { src: petalsImage, alt: "" },
-} satisfies Record<string, Artwork>;
-
+export const portraitImage = portrait;

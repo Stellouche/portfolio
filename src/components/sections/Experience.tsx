@@ -1,5 +1,3 @@
-import workspaceImage from "../../../public/images/experience-workspace.png";
-import Artwork from "@/components/ui/Artwork";
 import { ui, type Language } from "@/data/language";
 import { experienceFrench } from "@/data/experience-fr";
 import { ArrowUpRight, CalendarDays, CodeXml, MapPin } from "lucide-react";
@@ -27,13 +25,19 @@ export default function Experience({ language }: { language: Language }) {
       <SectionHeading id="experience-title">{labels.experience}</SectionHeading>
       <div className="experience-layout">
         <div className="experience-history">
-          <p className="experience-highlight">{language === "fr" ? "Plus de 3,5 ans d’expérience" : experienceHighlight}</p>
+          <p className="experience-highlight">{language === "fr" ? "3,5+ années d’expérience" : experienceHighlight}</p>
           <ol className="timeline">
             {entries.map(({ title, company, engagement, start, end, location, introduction, responsibilities, tools }) => (
               <li className="timeline-entry" key={start.date}>
-                <h3>{title}</h3>
-                <p>{company} · {engagement}</p>
-                <p><ExperiencePeriod language={language} start={start} end={end} /></p>
+                <div className="timeline-position">
+                  <h3>{title}</h3>
+                  <p className="timeline-company"><strong>{company}</strong> <span>{engagement}</span></p>
+                  <p className="timeline-period"><CalendarDays size={16} aria-hidden="true" /> <span><ExperiencePeriod language={language} start={start} end={end} /></span></p>
+                </div>
+                <div className="timeline-preview">
+                  <p>{responsibilities[0]}</p>
+                  <ul className="skill-list">{tools.slice(0, 4).map((tool) => <li key={tool}>{tool}</li>)}</ul>
+                </div>
                 <SideDrawer
                   id={`experience-${start.date}`}
                   title={title}
@@ -82,11 +86,6 @@ export default function Experience({ language }: { language: Language }) {
             ))}
           </ol>
         </div>
-        <Artwork
-          image={{ src: workspaceImage, alt: "" }}
-          className="experience-art"
-          sizes="(max-width: 550px) 94vw, (max-width: 899px) 510px, (max-width: 1300px) 48vw, 630px"
-        />
       </div>
     </section>
   );

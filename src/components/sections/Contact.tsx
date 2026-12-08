@@ -1,6 +1,4 @@
 import { pagePath, ui, type Language } from "@/data/language";
-import { artwork } from "@/data/portfolio";
-import Artwork from "@/components/ui/Artwork";
 import Button from "@/components/ui/Button";
 
 function SendIcon() {
@@ -22,7 +20,6 @@ export default function Contact({ language }: { language: Language }) {
         <p>{labels.invitation}</p>
       </div>
       <div className="contact-controls">
-        <Artwork image={artwork.sakura} className="decoration contact-art" sizes="(max-width: 760px) 28px, 132px" />
         <Button href={pagePath(language, "contact")}>{contactLabel}</Button>
       </div>
     </section>

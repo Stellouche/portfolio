@@ -1,6 +1,6 @@
 import { ui, type Language } from "@/data/language";
-import { Mail } from "lucide-react";
-import { artwork, contact, portfolio, portfolioFrench } from "@/data/portfolio";
+import { CalendarDays, Layers3, Mail, MapPin } from "lucide-react";
+import { contact, portfolio, portfolioFrench, portraitImage } from "@/data/portfolio";
 import Artwork from "@/components/ui/Artwork";
 import Button from "@/components/ui/Button";
 
@@ -12,11 +12,16 @@ const socialIconPaths = {
 export default function Hero({ language }: { language: Language }) {
   const labels = ui[language];
   const copy = language === "fr" ? portfolioFrench : portfolio;
+  const facts = [
+    { icon: CalendarDays, value: language === "fr" ? "3,5+" : "3.5+", label: labels.yearsOfExperience },
+    { icon: Layers3, value: "Full-stack", label: labels.softwareDevelopment },
+    { icon: MapPin, value: "Europe", label: labels.remote },
+  ];
   return (
     <section id="home" tabIndex={-1} aria-labelledby="hero-title" className="hero">
       <div className="hero-copy">
         <p className="eyebrow">{copy.role}</p>
-        <h1 id="hero-title">{language === "fr" ? "Bonjour, je suis " : "Hi, I’m "}<span>Stella.</span></h1>
+        <h1 id="hero-title">{language === "fr" ? "Bonjour, moi c’est " : "Hi, I’m "}Stella.<span>{labels.fullStackDeveloper}</span></h1>
         <p className="hero-intro">{copy.heroIntroduction}</p>
         <div className="hero-actions">
           <Button href="#projects">{labels.projects} <span aria-hidden="true">→</span></Button>
@@ -41,9 +46,14 @@ export default function Hero({ language }: { language: Language }) {
           </li>
         </ul>
       </div>
-      <Artwork image={language === "fr" ? { ...artwork.hero, alt: "Illustration de Stella devant son ordinateur avec ses deux chiens" } : artwork.hero} className="hero-art" sizes="(max-width: 760px) 160vw, 100vw" priority unoptimized />
-      <Artwork image={artwork.sakura} className="decoration hero-sakura" sizes="(max-width: 575px) 20vw, 115px" />
-      <Artwork image={artwork.petals} className="decoration hero-petals" sizes="(max-width: 1500px) 7vw, 105px" />
+      <div className="hero-portrait">
+        <Artwork image={{ src: portraitImage, alt: labels.portraitAlt }} className="hero-art" sizes="(max-width: 525px) calc(100vw - 54px), (max-width: 760px) 450px, (max-width: 1288px) 42vw, 535px" quality={92} priority />
+      </div>
+      <ul className="professional-facts">
+        {facts.map(({ icon: Icon, value, label }) => (
+          <li key={value}><Icon size={34} strokeWidth={1.5} aria-hidden="true" /><div><strong>{value}</strong><span>{label}</span></div></li>
+        ))}
+      </ul>
     </section>
   );
 }

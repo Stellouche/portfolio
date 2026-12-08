@@ -23,7 +23,6 @@ const metadataBase = productionOrigin();
 export const siteMetadata: Metadata = {
   metadataBase,
   applicationName: portfolio.title,
-  icons: { icon: { url: "/images/decorations/sakura-mark.svg", type: "image/svg+xml" } },
 };
 
 export function pageMetadata({
@@ -37,10 +36,10 @@ export function pageMetadata({
 }): Metadata {
   const canonical = pagePath(language, page);
   const socialImage = image ?? {
-    url: "/images/experience-workspace.png",
-    width: 1536,
-    height: 1024,
-    alt: language === "fr" ? "Bureau de développement sous les cerisiers" : "Developer workspace under cherry blossoms",
+    url: "/images/hero/stella-petrescu.png",
+    width: 1254,
+    height: 1254,
+    alt: language === "fr" ? "Portrait de Stella Petrescu" : "Portrait of Stella Petrescu",
   };
 
   return {

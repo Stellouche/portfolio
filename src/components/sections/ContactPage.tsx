@@ -11,7 +11,7 @@ import { contact } from "@/data/portfolio";
 export function contactMetadata(language: Language): Metadata {
   const title = "Contact | Stella Petrescu";
   const description = language === "fr"
-    ? "Contactez la développeuse logiciel Stella Petrescu par e-mail, sur GitHub ou sur LinkedIn."
+    ? "Contactez Stella Petrescu, développeuse de logiciels, par e-mail, sur GitHub ou sur LinkedIn."
     : "Get in touch with software developer Stella Petrescu by email, on GitHub or on LinkedIn.";
   return pageMetadata({ language, page: "contact", title, description });
 }
