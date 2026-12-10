@@ -1,8 +1,9 @@
 import { ui, type Language } from "@/data/language";
 import { CalendarDays, Layers3, Mail, MapPin } from "lucide-react";
-import { contact, portfolio, portfolioFrench, portraitImage } from "@/data/portfolio";
+import { contact, featuredProjectCount, portfolio, portfolioFrench, portraitImage } from "@/data/portfolio";
 import Artwork from "@/components/ui/Artwork";
 import Button from "@/components/ui/Button";
+import BotanicalMotion from "./BotanicalMotion";
 
 const socialIconPaths = {
   "GitHub": "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.043-1.61-4.043-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.838 1.237 1.838 1.237 1.07 1.835 2.81 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.3-5.466-1.334-5.466-5.931 0-1.31.468-2.381 1.235-3.221-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.52 11.52 0 0 1 3.003-.404c1.02.005 2.045.138 3.003.404 2.291-1.552 3.297-1.23 3.297-1.23.654 1.653.243 2.873.12 3.176.77.84 1.233 1.911 1.233 3.221 0 4.609-2.804 5.628-5.475 5.921.429.373.814 1.102.814 2.222 0 1.606-.014 2.898-.014 3.292 0 .321.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12",
@@ -13,15 +14,15 @@ export default function Hero({ language }: { language: Language }) {
   const labels = ui[language];
   const copy = language === "fr" ? portfolioFrench : portfolio;
   const facts = [
-    { icon: CalendarDays, value: language === "fr" ? "3,5+" : "3.5+", label: labels.yearsOfExperience },
-    { icon: Layers3, value: "Full-stack", label: labels.softwareDevelopment },
-    { icon: MapPin, value: "Europe", label: labels.remote },
+    { Icon: CalendarDays, value: language === "fr" ? "3,5+" : "3.5+", count: 3.5, label: labels.yearsOfExperience },
+    { Icon: Layers3, value: String(featuredProjectCount), count: featuredProjectCount, label: labels.projectCount },
+    { Icon: MapPin, value: "Europe", label: labels.remoteWork },
   ];
   return (
-    <section id="home" tabIndex={-1} aria-labelledby="hero-title" className="hero">
+    <BotanicalMotion language={language}>
       <div className="hero-copy">
-        <p className="eyebrow">{copy.role}</p>
-        <h1 id="hero-title">{language === "fr" ? "Bonjour, moi c’est " : "Hi, I’m "}Stella.<span>{labels.fullStackDeveloper}</span></h1>
+        <p className="eyebrow">{language === "fr" ? "Développeuse logiciel" : portfolio.role}</p>
+        <h1 id="hero-title">{language === "fr" ? "Salut, moi c’est Stella." : "Hi, I'm Stella."} <span>{labels.fullStackDeveloper}</span></h1>
         <p className="hero-intro">{copy.heroIntroduction}</p>
         <div className="hero-actions">
           <Button href="#projects">{labels.projects} <span aria-hidden="true">→</span></Button>
@@ -50,11 +51,17 @@ export default function Hero({ language }: { language: Language }) {
         <Artwork image={{ src: portraitImage, alt: labels.portraitAlt }} className="hero-art" sizes="(max-width: 525px) calc(100vw - 54px), (max-width: 760px) 450px, (max-width: 1288px) 42vw, 535px" quality={92} priority />
       </div>
       <ul className="professional-facts">
-        {facts.map(({ icon: Icon, value, label }) => (
-          <li key={value}><Icon size={34} strokeWidth={1.5} aria-hidden="true" /><div><strong>{value}</strong><span>{label}</span></div></li>
+        {facts.map(({ Icon, value, count, label }) => (
+          <li key={label}>
+            <Icon size={28} strokeWidth={1.5} aria-hidden="true" />
+            <div>
+              <strong>{count === undefined ? value : <><span className="sr-only">{value}</span><span data-hero-count={count} aria-hidden="true">{value}</span></>}</strong>
+              <span>{label}</span>
+            </div>
+          </li>
         ))}
       </ul>
-    </section>
+    </BotanicalMotion>
   );
 }
 

@@ -1,0 +1,201 @@
+.experience-section {
+  --experience-gap: clamp(20px, 4vw, 56px);
+  --experience-axis: color-mix(in srgb, var(--accent) 68%, transparent);
+  color: var(--ink);
+  background: radial-gradient(ellipse at 63% 52%, color-mix(in srgb, var(--accent) 5%, transparent), transparent 68%), var(--surface);
+  padding: clamp(28px, 4vw, 62px) max(clamp(1rem, 3vw, 1.5rem), calc((100% - var(--page-width)) / 2)) clamp(54px, 7vw, 96px);
+}
+.experience-heading { text-align: center; margin-bottom: clamp(34px, 6vw, 78px); }
+.experience-eyebrow { color: var(--accent); font-size: .73rem; font-weight: 650; letter-spacing: .15em; }
+.experience-heading h2 {
+  margin-block: 14px;
+  color: var(--heading);
+  font-size: clamp(2.15rem, 5vw, 3.875rem);
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+.experience-heading h2 em { color: var(--accent); font-style: normal; }
+.experience-heading p:last-child, .experience-company-heading p, .experience-metadata, .experience-summary { color: var(--muted); }
+.experience-company + .experience-company { margin-top: clamp(32px, 5vw, 64px); }
+.experience-company-heading { margin-bottom: 20px; }
+.experience-company-heading h3 { font-weight: 710; font-size: clamp(1.15rem, 2vw, 1.45rem); }
+.experience-company-heading p, .experience-metadata { font-size: .88rem; }
+.experience-roadmap--continues {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(126px, 16%, 190px);
+  column-gap: var(--experience-gap);
+}
+.experience-roles {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 22px var(--experience-gap);
+  padding-top: 21px;
+}
+.experience-roles::before {
+  content: "";
+  position: absolute;
+  inset: 5px 0 auto 5px;
+  height: 1px;
+  background: var(--experience-axis);
+  transform-origin: left center;
+}
+.experience-role { position: relative; min-width: 0; }
+.experience-point {
+  position: absolute;
+  inset: -21px auto auto 0;
+  width: 11px;
+  height: 11px;
+  box-sizing: border-box;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--accent);
+  outline: 1px solid var(--experience-axis);
+}
+.experience-role-copy { min-width: 0; }
+.experience-date { color: var(--accent); font-size: .76rem; font-weight: 700; text-transform: uppercase; letter-spacing: .065em; }
+.experience-role-copy > h4 { margin: 11px 0 7px; color: var(--heading); font-size: clamp(1.14rem, 2.1vw, 1.65rem); font-weight: 650; line-height: 1.2; }
+.experience-summary { margin-top: 5px; font-size: .95rem; line-height: 1.65; }
+.experience-highlights { display: grid; gap: .55rem; margin-block: 1.1rem .7rem; font-size: .92rem; }
+.experience-highlights li { display: flex; align-items: baseline; gap: .55rem; }
+.experience-highlights svg { color: var(--accent); flex: none; align-self: flex-start; margin-top: .15rem; }
+.experience-continuation { position: relative; padding-top: 20px; }
+.experience-continuation-line {
+  position: absolute;
+  inset: 5px calc(100% + 10px) auto calc(-1 * var(--experience-gap));
+  height: 1px;
+  border-top: 1px dashed var(--experience-axis);
+  transform-origin: left center;
+}
+.experience-continuation-line::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0 auto auto;
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid var(--accent);
+  border-right: 1px solid var(--accent);
+  transform: rotate(45deg);
+}
+.experience-continuation strong { display: block; color: var(--accent); font-size: clamp(1.45rem, 2.6vw, 2.25rem); line-height: 1.1; }
+.experience-continuation p { margin-top: .35rem; color: var(--muted); font-size: .91rem; }
+.experience-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem;
+  margin-top: clamp(32px, 5vw, 62px);
+  padding-top: clamp(20px, 3vw, 35px);
+  text-align: center;
+  border-top: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
+}
+.experience-stats div { display: flex; flex-direction: column-reverse; gap: .35rem; }
+.experience-stats dt { color: var(--muted); font-size: clamp(.73rem, 1.4vw, .9rem); }
+.experience-stats dd { margin: 0; color: var(--accent); font-size: clamp(1.22rem, 2.5vw, 1.9rem); font-weight: 700; line-height: 1.1; }
+
+:root:has(.experience-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.experience-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(calc(100% - 24px), 860px);
+  max-width: none;
+  max-height: min(calc(100dvh - 26px), 880px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid color-mix(in srgb, var(--accent) 57%, transparent);
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--panel) 95%, transparent);
+  color: var(--ink);
+  box-shadow: inset 0 1px rgb(255 255 255 / 5%), 0 20px 70px rgb(0 0 0 / 35%);
+  backdrop-filter: blur(12px);
+}
+.experience-dialog::backdrop { background: rgb(9 15 11 / 72%); backdrop-filter: blur(6px); }
+.experience-dialog-panel { padding: clamp(18px, 4vw, 38px); }
+.experience-dialog-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: .75rem; }
+.experience-dialog-heading h2 { margin: .35rem 0 .65rem; font-weight: 690; font-size: clamp(1.22rem, 3.1vw, 1.95rem); line-height: 1.2; color: var(--heading); overflow-wrap: anywhere; }
+.experience-dialog-company { font-size: .95rem; }
+.experience-dialog-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+  border-radius: 50%;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.experience-dialog-close:hover { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.experience-dialog-block { margin-top: 1.4rem; padding-top: 1.25rem; border-top: 1px solid color-mix(in srgb, var(--accent) 27%, transparent); }
+.experience-dialog-block > p { color: var(--muted); font-size: .94rem; line-height: 1.65; }
+.experience-dialog-block h3 { font-weight: 700; margin-bottom: .6rem; color: var(--heading); font-size: 1.05rem; }
+.experience-responsibilities { display: grid; gap: .65rem; list-style: disc; padding-inline-start: 1.2rem; font-size: .94rem; }
+.experience-responsibilities li::marker { color: var(--accent); }
+.experience-tools { display: flex; flex-wrap: wrap; gap: .45rem; }
+.experience-tools li {
+  display: inline-flex;
+  gap: .4rem;
+  align-items: center;
+  padding: .25rem .58rem .25rem .3rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 27%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  font-size: .82rem;
+}
+.experience-tools .toolkit-skill-icon { width: 25px; height: 25px; border-radius: 50%; }
+.experience-tools .toolkit-skill-icon :is(svg, img) { width: 17px; height: 17px; }
+.experience-achievements ul { margin-top: .8rem; }
+.experience-achievements li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .7rem; padding-block: .9rem; }
+.experience-achievements li + li { border-top: 1px solid color-mix(in srgb, var(--accent) 17%, transparent); }
+.experience-achievements li svg { color: var(--accent); margin-top: .12rem; }
+.experience-achievements li h4 { margin: 0 0 .22rem; font-weight: 680; }
+.experience-achievements li p { color: var(--muted); font-size: .91rem; }
+.experience-achievements .experience-keywords { color: var(--botanical-light); font-size: .8rem; margin-top: .38rem; }
+
+@keyframes experience-rise { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0; } }
+@keyframes experience-point-in { from { opacity: 0; scale: .35; } to { opacity: 1; scale: 1; } }
+@keyframes experience-line-x { from { scale: 0 1; } to { scale: 1; } }
+@keyframes experience-line-y { from { scale: 1 0; } to { scale: 1; } }
+@keyframes experience-continue { from { opacity: 0; translate: -10px 0; } to { opacity: 1; translate: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .experience-heading[data-experience-arrived], .experience-company-heading[data-experience-arrived] { animation: experience-rise 650ms ease-out both; }
+  .experience-roles[data-experience-arrived]::before { animation: experience-line-x 1200ms ease-out both; }
+  .experience-role { --experience-delay: 150ms; }
+  .experience-role:nth-child(2) { --experience-delay: 350ms; }
+  .experience-role:nth-child(n + 3) { --experience-delay: 550ms; }
+  .experience-role[data-experience-arrived] .experience-point { animation: experience-point-in 380ms var(--experience-delay) ease-out both; }
+  .experience-role[data-experience-arrived]:not(:focus-within) .experience-role-copy {
+    animation: experience-rise 680ms calc(var(--experience-delay) + 150ms) cubic-bezier(.16, 1, .3, 1) both;
+  }
+  .experience-continuation[data-experience-arrived] .experience-continuation-line { animation: experience-line-x 450ms 850ms ease-out both; }
+  .experience-continuation[data-experience-arrived] :is(strong, p) { animation: experience-continue 520ms 1000ms ease-out both; }
+  .experience-dialog {
+    opacity: 0;
+    transform: scale(.97);
+    transition: opacity 290ms ease, transform 290ms ease, display 290ms allow-discrete, overlay 290ms allow-discrete;
+  }
+  .experience-dialog[open] { opacity: 1; transform: scale(1); }
+  .experience-dialog::backdrop { opacity: 0; transition: opacity 290ms ease, display 290ms allow-discrete, overlay 290ms allow-discrete; }
+  .experience-dialog[open]::backdrop { opacity: 1; }
+  @starting-style {
+    .experience-dialog[open] { opacity: 0; transform: scale(.97); }
+    .experience-dialog[open]::backdrop { opacity: 0; }
+  }
+}
+@media (max-width: 740px) {
+  .experience-roadmap--continues { display: block; }
+  .experience-roles { grid-template-columns: minmax(0, 1fr); padding: 0 0 20px 22px; gap: 25px; }
+  .experience-roles::before { inset: 7px auto 0 5px; width: 1px; height: auto; transform-origin: center top; }
+  .experience-point { inset: 2px auto auto -22px; }
+  .experience-continuation { padding: 8px 0 0 22px; }
+  .experience-continuation-line { inset: 0 auto 6px 5px; width: 1px; height: auto; border: 0; border-left: 1px dashed var(--experience-axis); transform-origin: center top; }
+  .experience-continuation-line::after { inset: auto auto 0 -4px; transform: rotate(135deg); }
+  .experience-dialog-close { width: 40px; height: 40px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .experience-roles[data-experience-arrived]::before, .experience-continuation[data-experience-arrived] .experience-continuation-line { animation-name: experience-line-y; }
+    .experience-role:nth-child(n) { --experience-delay: 80ms; }
+    .experience-continuation[data-experience-arrived] .experience-continuation-line { animation-delay: 120ms; }
+    .experience-continuation[data-experience-arrived] :is(strong, p) { animation-delay: 250ms; }
+  }
+}

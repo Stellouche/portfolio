@@ -6,9 +6,11 @@ import world from "../../public/images/projects/grindelwald/world.png";
 export const grindelwald: Project = {
   slug: "grindelwald",
   title: "Fantastic Beasts: The Crimes of Grindelwald",
+  cardTitle: "Fantastic Beasts",
+  category: "creative",
   repository: "https://github.com/Stellouche/grindelwald",
   demo: "https://fantastic-beasts-alpha.vercel.app",
-  featuredTools: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+  featuredTools: ["Next.js", "TypeScript", "Tailwind CSS"],
   frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
   screenshots: [
     { image: home, caption: { en: "Film-inspired landing screen", fr: "Écran d’accueil inspiré du film" } },
@@ -19,7 +21,6 @@ export const grindelwald: Project = {
     en: {
       summary: "An unofficial bilingual companion to the film, with illustrated story chapters and an interactive guide to its characters, creatures, wands and spells.",
       introduction: "An unofficial interactive companion to the film. The site pairs a cinematic landing screen with illustrated chapters and a guide to the wizarding world.",
-      objectiveLabel: "Project objective",
       problem: "Translate the atmosphere of the film into a web experience that balances layered visuals with clear reading and navigation on desktop and mobile.",
       features: [
         "Navigate between anchored sections and step through illustrated story chapters.",
@@ -30,16 +31,15 @@ export const grindelwald: Project = {
       architecture: "The Next.js App Router renders the page and its locale on the server. Shared message dictionaries supply the bilingual copy, while focused React client components handle the menu, chapter state and carousel gestures.",
     },
     fr: {
-      summary: "Un site bilingue non officiel consacré au film, avec des chapitres illustrés et un guide interactif de ses personnages, créatures, baguettes et sortilèges.",
+      summary: "Un site bilingue non officiel pour redécouvrir le film à travers des chapitres illustrés et explorer ses personnages, créatures, baguettes et sortilèges.",
       introduction: "Un site interactif non officiel consacré au film. Il associe un écran d’accueil cinématographique, des chapitres illustrés et un guide de l’univers des sorciers.",
-      objectiveLabel: "Objectif du projet",
-      problem: "Transposer l’atmosphère du film dans une expérience web qui concilie des visuels en plusieurs plans, une lecture claire et une navigation adaptée au mobile comme au bureau.",
+      problem: "J’ai voulu retrouver l’atmosphère du film sur le web, avec des visuels en plusieurs plans et une navigation claire sur téléphone comme sur ordinateur.",
       features: [
         "Naviguer entre les sections et avancer dans les chapitres illustrés.",
         "Explorer les personnages, créatures magiques, baguettes et sortilèges dans un carrousel interactif.",
         "Basculer entre le français et l’anglais, avec une navigation adaptée aux petits écrans.",
       ],
-      userExperience: ["Les portraits en plusieurs plans, la brume et les éclairs installent l’ambiance. Les chapitres dévoilent le récit par étapes, et le carrousel répond aux boutons, aux flèches du clavier et aux gestes tactiles."],
+      userExperience: ["Les portraits superposés, la brume et les éclairs donnent le ton. L’histoire se découvre chapitre après chapitre, et le carrousel se parcourt avec les boutons, les flèches du clavier ou d’un glissement du doigt."],
       architecture: "L’App Router de Next.js détermine la langue et rend la page côté serveur. Les dictionnaires partagés fournissent les textes bilingues. Des composants React côté client gèrent le menu, l’état des chapitres et les gestes du carrousel.",
     },
   },

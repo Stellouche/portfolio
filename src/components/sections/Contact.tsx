@@ -1,27 +1,15 @@
+﻿import { ArrowUpRight } from "lucide-react";
 import { pagePath, ui, type Language } from "@/data/language";
 import Button from "@/components/ui/Button";
 
-function SendIcon() {
-  return (
-    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-      <path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13" />
-    </svg>
-  );
-}
-
 export default function Contact({ language }: { language: Language }) {
   const labels = ui[language];
-  const contactLabel = <><SendIcon /> {labels.contact}</>;
-
   return (
-    <section id="contact" tabIndex={-1} aria-labelledby="contact-title" className="contact">
-      <div className="contact-copy">
-        <h2 id="contact-title">{labels.together}</h2>
-        <p>{labels.invitation}</p>
-      </div>
-      <div className="contact-controls">
-        <Button href={pagePath(language, "contact")}>{contactLabel}</Button>
-      </div>
+    <section id="contact" tabIndex={-1} aria-labelledby="contact-title" className="contact-invitation botanical">
+      <p className="contact-kicker contact-availability">{labels.availability}</p>
+      <h2 id="contact-title">{labels.together[0]} <span>{labels.together[1]}</span></h2>
+      <p className="contact-invitation-copy">{labels.invitation[0]}<br />{labels.invitation[1]}</p>
+      <Button href={pagePath(language, "contact")}>{labels.contactCta}<ArrowUpRight size={17} aria-hidden="true" /></Button>
     </section>
   );
 }

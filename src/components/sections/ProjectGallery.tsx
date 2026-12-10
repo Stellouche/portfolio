@@ -32,7 +32,7 @@ export default function ProjectGallery({ screenshots, language }: {
                 dialog.current?.showModal();
                 close.current?.focus();
               }}>
-              <Image src={image} alt="" sizes="(max-width: 760px) 100vw, (max-width: 1220px) 50vw, 600px" quality={92} />
+              <Image src={image} alt="" sizes={position === 0 ? "(max-width: 1280px) 96vw, 1240px" : "(max-width: 700px) 96vw, (max-width: 1280px) 48vw, 610px"} quality={92} />
               <Maximize2 className="gallery-expand" size={18} aria-hidden="true" />
             </button>
             <figcaption>{caption}</figcaption>
@@ -58,10 +58,10 @@ export default function ProjectGallery({ screenshots, language }: {
           <div className="gallery-original">
             <Image src={active.image} alt={active.caption} unoptimized />
           </div>
-          <div className="gallery-controls">
+          {screenshots.length > 1 && <div className="gallery-controls">
             <button className="icon-button" type="button" aria-label={labels.previousImage} onClick={() => move(-1)}><ArrowLeft size={21} aria-hidden="true" /></button>
             <button className="icon-button" type="button" aria-label={labels.nextImage} onClick={() => move(1)}><ArrowRight size={21} aria-hidden="true" /></button>
-          </div>
+          </div>}
         </div>
       </dialog>
     </>

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { portfolio } from "@/data/portfolio";
 import { navigationLinks, pagePath, ui, type Language, type LocalizedPage } from "@/data/language";
 import Button from "@/components/ui/Button";
 import MobileMenu from "./MobileMenu";
@@ -9,8 +8,8 @@ export default function Header({ language, page }: { language: Language; page: L
   const labels = ui[language];
   const navigation = navigationLinks(language);
   return (
-    <header className="site-header">
-      <Link className="wordmark" href={pagePath(language) + "#home"}>{portfolio.name.slice(0, -1)}<span>.</span></Link>
+    <header className="site-header botanical">
+      <Link className="wordmark" href={pagePath(language) + "#home"}>Stella Petrescu<span>.</span></Link>
       <nav className="desktop-nav" aria-label={labels.navigation}>
         {navigation.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
       </nav>

@@ -5,21 +5,41 @@ export type Artwork = { src: string | StaticImageData; alt: string };
 
 export type PublicLink = { label: string; href: string };
 
+type Localized<T = string> = Record<Language, T>;
+
+export type ExperienceAchievement = {
+  id: string;
+  icon: "people" | "analytics" | "security" | "billing" | "training" | "mentoring" | "code" | "tools";
+  title: Localized;
+  description: Localized;
+  keywords?: Localized<readonly string[]>;
+};
+
 export type ExperienceEntry = {
-  title: string;
+  id: string;
   company: string;
-  engagement: "Freelance" | "Apprenticeship";
-  start: { label: string; date: string };
-  end?: { label: string; date: string };
-  location: string;
-  introduction: string;
-  responsibilities: readonly string[];
+  start: `${number}-${number}`;
+  end?: `${number}-${number}`;
+  engagement: Localized;
+  location: Localized;
+  workMode?: Localized;
+  copy: Localized<{
+    title: string;
+    shortTitle: string;
+    summary: string;
+    highlights: readonly string[];
+    introduction: string;
+    responsibilities: readonly string[];
+  }>;
   tools: readonly string[];
+  achievements: readonly ExperienceAchievement[];
 };
 
 export type Project = {
   slug: string;
   title: string;
+  cardTitle?: string;
+  category: "business" | "data" | "interactive" | "creative";
   repository: string;
   demo?: string;
   featuredTools: readonly string[];
@@ -31,7 +51,6 @@ export type Project = {
     summary: string;
     introduction: string;
     problem: string;
-    objectiveLabel?: string;
     features: readonly string[];
     userExperience?: readonly string[];
     galleryNote?: string;

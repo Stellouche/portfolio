@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Language } from "@/data/language";
 import "@/app/globals.css";
+import "@/components/sections/Contact.css";
 
 export default function DocumentLayout({ children, language }: { children: ReactNode; language: Language }) {
   return (
