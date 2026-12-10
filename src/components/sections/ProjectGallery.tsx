@@ -24,7 +24,7 @@ export default function ProjectGallery({ screenshots, language }: {
     <>
       <div className="project-gallery">
         {screenshots.map(({ image, caption }, position) => (
-          <figure key={image.src}>
+          <figure key={image.src} className={image.height > image.width ? "project-gallery-portrait" : undefined}>
             <button className="gallery-thumbnail" type="button" aria-haspopup="dialog" aria-label={`${labels.openImage} : ${caption}`}
               onClick={(event) => {
                 opener.current = event.currentTarget;
@@ -32,7 +32,7 @@ export default function ProjectGallery({ screenshots, language }: {
                 dialog.current?.showModal();
                 close.current?.focus();
               }}>
-              <Image src={image} alt="" sizes={position === 0 ? "(max-width: 1280px) 96vw, 1240px" : "(max-width: 700px) 96vw, (max-width: 1280px) 48vw, 610px"} quality={92} />
+              <Image src={image} alt="" sizes={image.height > image.width ? "(max-width: 372px) calc(100vw - 32px), 340px" : position === 0 ? "(max-width: 1280px) 96vw, 1240px" : "(max-width: 700px) 96vw, (max-width: 1280px) 48vw, 610px"} quality={92} />
               <Maximize2 className="gallery-expand" size={18} aria-hidden="true" />
             </button>
             <figcaption>{caption}</figcaption>

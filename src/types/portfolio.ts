@@ -39,8 +39,8 @@ export type Project = {
   slug: string;
   title: string;
   cardTitle?: string;
-  category: "business" | "data" | "interactive" | "creative";
-  repository: string;
+  category: "business" | "data" | "interactive" | "creative" | "multilingual";
+  repository?: string;
   demo?: string;
   featuredTools: readonly string[];
   frontend: readonly string[];
@@ -55,5 +55,6 @@ export type Project = {
     userExperience?: readonly string[];
     galleryNote?: string;
     architecture: string;
+    development?: string;
   }>;
 };

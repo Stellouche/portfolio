@@ -19,9 +19,10 @@ My bilingual portfolio brings together my experience as a full-stack developer, 
 
 | Project | Overview |
 | --- | --- |
+| The Cozy Pack | A multilingual dog care website with service and pricing information. Online booking is in development. |
+| [Sélène](https://stella-petrescu-portfolio.vercel.app/projects/selene) | Explore the eight phases of the Moon in an interactive bilingual observatory. |
 | [DataLens](https://stella-petrescu-portfolio.vercel.app/projects/datalens) | Inspect, clean and export CSV and Excel data. |
 | [OpsBoard](https://stella-petrescu-portfolio.vercel.app/projects/opsboard) | Track operational requests, ownership and team workloads in a browser-based demo. |
-| [Sélène](https://stella-petrescu-portfolio.vercel.app/projects/selene) | Explore the eight phases of the Moon in an interactive bilingual observatory. |
 | [Fantastic Beasts: The Crimes of Grindelwald](https://stella-petrescu-portfolio.vercel.app/projects/grindelwald) | An unofficial bilingual film companion with illustrated chapters and an interactive guide. |
 
 Each project has a case study and keyboard-accessible screenshot gallery. The home page includes a pausable skills orbit, scroll-triggered counters and experience dialogs. The Technical Toolkit offers search and category filters. The contact page offers email copying and profile links, and each résumé has a PDF preview and download.
@@ -63,9 +64,10 @@ Run the build before the standalone TypeScript check on a clean checkout, since 
 | Contact | `/contact` | `/fr/contact` |
 | Technical Toolkit | `/skills` | `/fr/competences` |
 | Résumé | `/resume` | `/fr/cv` |
+| The Cozy Pack | `/projects/the-cozy-pack` | `/projects/the-cozy-pack/fr` |
+| Sélène | `/projects/selene` | `/projects/selene/fr` |
 | DataLens | `/projects/datalens` | `/projects/datalens/fr` |
 | OpsBoard | `/projects/opsboard` | `/projects/opsboard/fr` |
-| Sélène | `/projects/selene` | `/projects/selene/fr` |
 | Fantastic Beasts | `/projects/grindelwald` | `/projects/grindelwald/fr` |
 
 The header switcher selects the equivalent route in the other language and preserves the current section anchor. Each page declares its language in the initial HTML.

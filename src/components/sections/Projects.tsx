@@ -29,6 +29,7 @@ export default function Projects({ language }: { language: Language }) {
               <div className="project-summary">
                 <p className="projects-kicker">{String(index + 1).padStart(2, "0")} / {projectCategories[category][language]}</p>
                 <h3>{cardTitle ?? title}</h3>
+                {copy[language].development && <p className="project-status">{labels.inDevelopment}</p>}
                 <p className="project-description">{copy[language].summary}</p>
                 <ul className="project-technologies">
                   {featuredTools.map((tool) => <li key={tool}>{tool}</li>)}

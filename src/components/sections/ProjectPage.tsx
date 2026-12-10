@@ -47,15 +47,16 @@ export default function ProjectPage({ slug, language }: { slug: string; language
         <header className="project-page-header">
           <p className="projects-kicker">{String(index + 1).padStart(2, "0")} / {projectCategories[project.category][language]}</p>
           <h1 id="project-introduction" tabIndex={-1}>{project.title}</h1>
+          {copy.development && <p className="project-status">{labels.inDevelopment}</p>}
           <p className="project-description">{copy.introduction}</p>
-          <div className="project-page-actions">
+          {(project.demo || project.repository) && <div className="project-page-actions">
             {project.demo && <a className="button button--primary" href={project.demo} target="_blank" rel="noopener noreferrer">
               {labels.demo}<ArrowUpRight size={17} aria-hidden="true" />
             </a>}
-            <a className="button button--outline" href={project.repository} target="_blank" rel="noopener noreferrer">
+            {project.repository && <a className="button button--outline" href={project.repository} target="_blank" rel="noopener noreferrer">
               <GitBranch size={16} aria-hidden="true" />{labels.github}<ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-          </div>
+            </a>}
+          </div>}
         </header>
         <section className="project-media" id="project-screenshots" aria-label={labels.screenshots}>
           <ProjectGallery language={language} screenshots={project.screenshots.map(({ image, caption }) => ({ image, caption: caption[language] }))} />
@@ -84,6 +85,9 @@ export default function ProjectPage({ slug, language }: { slug: string; language
         <section className="project-page-block" aria-labelledby="project-architecture">
           <h2 id="project-architecture">{labels.architecture}</h2><p>{copy.architecture}</p>
         </section>
+        {copy.development && <section className="project-page-block" aria-labelledby="project-development">
+          <h2 id="project-development">{labels.development}</h2><p>{copy.development}</p>
+        </section>}
         <nav className="project-pagination" aria-label={labels.navigation}>
           {previous && <Link className="project-previous" href={pagePath(language, { project: previous.slug })}><span>{labels.previous}</span><strong><ArrowLeft size={16} aria-hidden="true" />{previous.cardTitle ?? previous.title}</strong></Link>}
           {next && <Link className="project-next" href={pagePath(language, { project: next.slug })}><span>{labels.next}</span><strong>{next.cardTitle ?? next.title}<ArrowRight size={16} aria-hidden="true" /></strong></Link>}

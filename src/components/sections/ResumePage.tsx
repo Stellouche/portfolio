@@ -13,8 +13,10 @@ import ResumePreview from "./ResumePreview";
 const documentLinks = [
   { label: "Portfolio", href: publicPortfolioOrigin },
   ...[...contact.profiles].reverse(),
-  ...projects.filter(({ slug }) => slug === "opsboard" || slug === "datalens")
-    .map(({ title, repository }) => ({ label: title, href: repository })),
+  ...["opsboard", "datalens"].flatMap((slug) => {
+    const project = projects.find((entry) => entry.slug === slug);
+    return project?.repository ? [{ label: project.title, href: project.repository }] : [];
+  }),
 ];
 
 export default function ResumePage({ language }: { language: Language }) {

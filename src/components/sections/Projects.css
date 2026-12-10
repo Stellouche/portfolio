@@ -71,6 +71,9 @@
 .project-summary { min-width: 0; display: grid; justify-items: start; gap: .85rem; }
 .project-summary h3 { color: var(--heading); font-size: clamp(1.7rem, 3vw, 2.45rem); font-weight: 700; line-height: 1.12; letter-spacing: -.025em; }
 .project-summary .project-description { max-width: 46ch; }
+.project-status { display: flex; align-items: center; gap: .45rem; color: var(--botanical-light); font-size: .83rem; }
+.project-status::before { content: ""; width: .42rem; aspect-ratio: 1; border-radius: 50%; background: var(--accent); }
+.project-page-header .project-status { margin-bottom: .65rem; }
 .project-technologies { display: flex; flex-wrap: wrap; gap: .45rem; }
 .project-technologies li {
   display: inline-flex;
@@ -127,6 +130,8 @@
 .project-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2vw, 20px); }
 .project-gallery figure { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
 .project-gallery figure:first-child { grid-column: 1 / -1; }
+.project-gallery:has(.project-gallery-portrait) { align-items: start; }
+.project-gallery-portrait { justify-self: center; width: min(100%, 340px); }
 .project-gallery img { display: block; width: 100%; height: auto; }
 .project-gallery figcaption, .project-gallery-note { color: var(--muted); font-size: .86rem; }
 .project-gallery figcaption { padding: .55rem .85rem; }
