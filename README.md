@@ -19,7 +19,7 @@ My bilingual portfolio brings together my experience as a full-stack developer, 
 
 | Project | Overview |
 | --- | --- |
-| The Cozy Pack | A multilingual dog care website with service and pricing information. Online booking is in development. |
+| [The Cozy Pack](https://the-cozy-pack.vercel.app/en) | A trilingual dog care website with services, pricing and a booking request flow. |
 | [Sélène](https://stella-petrescu-portfolio.vercel.app/projects/selene) | Explore the eight phases of the Moon in an interactive bilingual observatory. |
 | [DataLens](https://stella-petrescu-portfolio.vercel.app/projects/datalens) | Inspect, clean and export CSV and Excel data. |
 | [OpsBoard](https://stella-petrescu-portfolio.vercel.app/projects/opsboard) | Track operational requests, ownership and team workloads in a browser-based demo. |

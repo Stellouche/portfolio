@@ -41,7 +41,7 @@ export type Project = {
   cardTitle?: string;
   category: "business" | "data" | "interactive" | "creative" | "multilingual";
   repository?: string;
-  demo?: string;
+  demo?: string | Localized;
   featuredTools: readonly string[];
   frontend: readonly string[];
   backend?: readonly string[];

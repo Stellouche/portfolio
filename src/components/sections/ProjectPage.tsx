@@ -33,6 +33,7 @@ export default function ProjectPage({ slug, language }: { slug: string; language
   const project = findProject(slug);
   const labels = projectLabels[language];
   const copy = project.copy[language];
+  const demo = typeof project.demo === "string" ? project.demo : project.demo?.[language];
   const index = projects.indexOf(project);
   const previous = projects[index - 1];
   const next = projects[index + 1];
@@ -49,8 +50,8 @@ export default function ProjectPage({ slug, language }: { slug: string; language
           <h1 id="project-introduction" tabIndex={-1}>{project.title}</h1>
           {copy.development && <p className="project-status">{labels.inDevelopment}</p>}
           <p className="project-description">{copy.introduction}</p>
-          {(project.demo || project.repository) && <div className="project-page-actions">
-            {project.demo && <a className="button button--primary" href={project.demo} target="_blank" rel="noopener noreferrer">
+          {(demo || project.repository) && <div className="project-page-actions">
+            {demo && <a className="button button--primary" href={demo} target="_blank" rel="noopener noreferrer">
               {labels.demo}<ArrowUpRight size={17} aria-hidden="true" />
             </a>}
             {project.repository && <a className="button button--outline" href={project.repository} target="_blank" rel="noopener noreferrer">
