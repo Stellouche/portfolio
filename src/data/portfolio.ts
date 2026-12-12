@@ -31,8 +31,6 @@ export const contact: { email: string; profiles: readonly (PublicLink & { label:
 };
 
 export const portraitImage = portrait;
-export const featuredProjectCount = 8;
-
 export const resumeFiles = {
   en: "/documents/CV_Stella_Petrescu_EN_2026.pdf",
   fr: "/documents/CV_Stella_Petrescu_FR_2026_.pdf",

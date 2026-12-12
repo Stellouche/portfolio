@@ -7,6 +7,7 @@ import seleneHome from "../../public/images/projects/selene/home.png";
 import { opsBoard } from "./opsboard";
 import { grindelwald } from "./grindelwald";
 import { theCozyPack } from "./the-cozy-pack";
+import { vylox } from "./vylox";
 
 export const projectLabels = {
   en: {
@@ -35,6 +36,7 @@ export const projectCategories = {
   interactive: { en: "Interactive web experience", fr: "Expérience web interactive" },
   creative: { en: "Creative web development", fr: "Développement web créatif" },
   multilingual: { en: "Multilingual web application", fr: "Application web multilingue" },
+  ecommerce: { en: "Frontend · E-commerce · UI/UX", fr: "Frontend · E-commerce · UI/UX" },
 } as const;
 
 export const continuousLearning = {
@@ -95,6 +97,7 @@ export const projects: readonly Project[] = [
       },
     },
   },
+  vylox,
   {
     slug: "datalens",
     title: "DataLens",

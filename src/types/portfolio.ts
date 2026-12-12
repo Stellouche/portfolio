@@ -39,7 +39,7 @@ export type Project = {
   slug: string;
   title: string;
   cardTitle?: string;
-  category: "business" | "data" | "interactive" | "creative" | "multilingual";
+  category: "business" | "data" | "interactive" | "creative" | "multilingual" | "ecommerce";
   repository?: string;
   demo?: string | Localized;
   featuredTools: readonly string[];
@@ -48,6 +48,7 @@ export type Project = {
   storage?: readonly string[];
   screenshots: readonly [{ image: StaticImageData; caption: Record<Language, string> }, ...{ image: StaticImageData; caption: Record<Language, string> }[]];
   copy: Record<Language, {
+    title?: string;
     summary: string;
     introduction: string;
     problem: string;

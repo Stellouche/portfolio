@@ -1,6 +1,7 @@
 import { ui, type Language } from "@/data/language";
 import { CalendarDays, Layers3, Mail, MapPin } from "lucide-react";
-import { contact, featuredProjectCount, portfolio, portfolioFrench, portraitImage } from "@/data/portfolio";
+import { contact, portfolio, portfolioFrench, portraitImage } from "@/data/portfolio";
+import { projects } from "@/data/projects";
 import Artwork from "@/components/ui/Artwork";
 import Button from "@/components/ui/Button";
 import BotanicalMotion from "./BotanicalMotion";
@@ -11,6 +12,8 @@ const socialIconPaths = {
 };
 
 export default function Hero({ language }: { language: Language }) {
+  // The hero also counts three applications outside the selected projects list.
+  const featuredProjectCount = projects.length + 3;
   const labels = ui[language];
   const copy = language === "fr" ? portfolioFrench : portfolio;
   const facts = [

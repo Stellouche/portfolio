@@ -19,6 +19,7 @@ export default function Projects({ language }: { language: Language }) {
       <div className="project-list">
         {projects.map(({ slug, title, cardTitle, category, featuredTools, copy, screenshots }, index) => {
           const cover = screenshots[0];
+          const heading = cardTitle ?? copy[language].title ?? title;
           return (
             <article id={`project-${slug}`} className="project-entry" key={slug} data-project-reveal>
               <div className="project-preview">
@@ -28,13 +29,13 @@ export default function Projects({ language }: { language: Language }) {
               </div>
               <div className="project-summary">
                 <p className="projects-kicker">{String(index + 1).padStart(2, "0")} / {projectCategories[category][language]}</p>
-                <h3>{cardTitle ?? title}</h3>
+                <h3>{heading}</h3>
                 {copy[language].development && <p className="project-status">{labels.inDevelopment}</p>}
                 <p className="project-description">{copy[language].summary}</p>
                 <ul className="project-technologies">
                   {featuredTools.map((tool) => <li key={tool}>{tool}</li>)}
                 </ul>
-                <Link className="about-resume-link" href={pagePath(language, { project: slug })} aria-label={`${labels.explore}: ${cardTitle ?? title}`}>
+                <Link className="about-resume-link" href={pagePath(language, { project: slug })} aria-label={`${labels.explore}: ${heading}`}>
                   {labels.explore}
                   <span className="about-resume-icon"><ArrowUpRight size={15} aria-hidden="true" /></span>
                 </Link>

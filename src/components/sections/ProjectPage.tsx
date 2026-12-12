@@ -24,7 +24,7 @@ export function projectMetadata(slug: string, language: Language): Metadata {
   const project = findProject(slug);
   const cover = project.screenshots[0];
   return pageMetadata({
-    language, page: { project: slug }, title: `${project.title} | ${language === "fr" ? "Projet de Stella Petrescu" : "Project by Stella Petrescu"}`, description: project.copy[language].summary,
+    language, page: { project: slug }, title: `${project.copy[language].title ?? project.title} | ${language === "fr" ? "Projet de Stella Petrescu" : "Project by Stella Petrescu"}`, description: project.copy[language].summary,
     image: { url: cover.image.src, width: cover.image.width, height: cover.image.height, alt: cover.caption[language] },
   });
 }
@@ -47,7 +47,7 @@ export default function ProjectPage({ slug, language }: { slug: string; language
         <Link className="project-back" href={back}><ArrowLeft size={18} aria-hidden="true" />{labels.back}</Link>
         <header className="project-page-header">
           <p className="projects-kicker">{String(index + 1).padStart(2, "0")} / {projectCategories[project.category][language]}</p>
-          <h1 id="project-introduction" tabIndex={-1}>{project.title}</h1>
+          <h1 id="project-introduction" tabIndex={-1}>{copy.title ?? project.title}</h1>
           {copy.development && <p className="project-status">{labels.inDevelopment}</p>}
           <p className="project-description">{copy.introduction}</p>
           {(demo || project.repository) && <div className="project-page-actions">
