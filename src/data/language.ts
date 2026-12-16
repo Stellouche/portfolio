@@ -12,7 +12,7 @@ export function pagePath(language: Language, page: LocalizedPage = "home"): stri
 }
 
 const sections = [
-  ["home", "Home", "Accueil"], ["about", "About", "À propos"], ["skills", "Skills", "Compétences"],
+  ["home", "Home", "Accueil"], ["services", "Services", "Services"], ["about", "About", "À propos"], ["skills", "Skills", "Compétences"],
   ["experience", "Experience", "Expérience"], ["projects", "Projects", "Projets"],
 ] as const;
 

@@ -78,7 +78,8 @@ ul, ol { padding: 0; list-style: none; }
 .desktop-nav a, .mobile-menu nav a { transition: color 160ms ease, background-color 160ms ease, box-shadow 160ms ease; }
 .desktop-nav a { padding: .5rem 0; color: var(--muted); }
 .desktop-nav a:hover, .site-header nav a:focus-visible { color: var(--accent); }
-.site-shell:has(#home):not(:has(#about:target, #skills:target, #experience:target, #projects:target, #projects article:target, #contact:target)) nav a[href$="#home"],
+.site-shell:has(#home):not(:has(#services:target, #about:target, #skills:target, #experience:target, #projects:target, #projects article:target, #contact:target)) nav a[href$="#home"],
+.site-shell:has(#services:target) nav a[href$="#services"],
 .site-shell:has(#about:target) nav a[href$="#about"],
 .site-shell:has(#skills:target, .toolkit-page) nav a[href$="#skills"],
 .site-shell:has(#experience:target) nav a[href$="#experience"],
@@ -128,7 +129,7 @@ ul, ol { padding: 0; list-style: none; }
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(circle 240px at var(--halo-x, 70%) var(--halo-y, 40%), #a7c49b25, transparent 98%);
+  background: radial-gradient(circle 240px at 70% 40%, #a7c49b25, transparent 98%);
   mask-image: linear-gradient(black calc(100% - 100px), transparent);
 }
 .hero-copy { min-width: 0; }
@@ -210,7 +211,7 @@ ul, ol { padding: 0; list-style: none; }
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse 500px 320px at var(--halo-x, 20%) var(--halo-y, 45%), #a7c49b15, transparent 95%);
+  background: radial-gradient(ellipse 500px 320px at 20% 45%, #a7c49b15, transparent 95%);
   mask-image: linear-gradient(transparent, black 105px, black calc(100% - 65px), transparent);
 }
 .about-layout {
@@ -219,6 +220,7 @@ ul, ol { padding: 0; list-style: none; }
   align-items: start;
   gap: clamp(28px, 5vw, 75px);
 }
+.services + .about { padding-block-start: clamp(1.75rem, 4vw, 3.75rem); }
 .about-eyebrow {
   margin-bottom: 16px;
   color: var(--accent);

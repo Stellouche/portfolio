@@ -3,6 +3,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
+import Services from "@/components/sections/Services";
 import Skills from "@/components/sections/Skills";
 import SoftSkills from "@/components/sections/SoftSkills";
 import Experience from "@/components/sections/Experience";
@@ -31,6 +32,7 @@ export default function HomePage({ language }: { language: Language }) {
       <Header language={language} page="home" />
       <main id="main-content" tabIndex={-1}>
         <Hero language={language} />
+        <Services language={language} />
         <About language={language} />
         <Skills language={language} />
         <SoftSkills language={language} />
