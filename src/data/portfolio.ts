@@ -5,7 +5,7 @@ export const portfolio = {
   title: "Developer Portfolio",
   role: "Software Developer",
   introduction: "I'm a full-stack developer building and improving business and web applications. Explore my experience and selected software and data projects.",
-  heroIntroduction: "I build and improve software that solves real-world problems, simplifies everyday work and makes technology more useful for people.",
+  heroIntroduction: "From web development to business applications, I enjoy building intuitive, reliable software with the people who use it in mind.",
   about: [
     "I'm Stella, a software developer with a background in business applications and an interest in modern web development.",
     "I've spent the past few years working on an ERP system, building new features, working with databases and helping users with the software they rely on every day.",
@@ -14,7 +14,7 @@ export const portfolio = {
 };
 
 export const portfolioFrench = {
-  heroIntroduction: "Je développe et améliore des logiciels pour résoudre des problèmes concrets, simplifier le quotidien et rendre la technologie plus utile.",
+  heroIntroduction: "Du développement web aux applications métier, j'aime créer des logiciels intuitifs, fiables et pensés pour celles et ceux qui les utilisent.",
   about: [
     "Je suis développeuse logiciel. J’ai de l’expérience dans les applications métier et je m’intéresse particulièrement au développement web.",
     "Depuis plusieurs années, je développe de nouvelles fonctionnalités pour un ERP, j’interviens sur ses bases de données et j’accompagne les utilisateurs au quotidien.",

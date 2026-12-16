@@ -24,8 +24,8 @@ export default function Hero({ language }: { language: Language }) {
   return (
     <BotanicalMotion language={language}>
       <div className="hero-copy">
-        <p className="eyebrow">{language === "fr" ? "Développeuse logiciel" : portfolio.role}</p>
-        <h1 id="hero-title">{language === "fr" ? "Salut, moi c’est Stella." : "Hi, I'm Stella."} <span>{labels.fullStackDeveloper}</span></h1>
+        <p className="eyebrow">{labels.heroEyebrow}</p>
+        <h1 id="hero-title">{labels.heroTitle} <span>{labels.fullStackDeveloper}</span></h1>
         <p className="hero-intro">{copy.heroIntroduction}</p>
         <div className="hero-actions">
           <Button href="#projects">{labels.projects} <span aria-hidden="true">→</span></Button>
