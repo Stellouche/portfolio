@@ -2,7 +2,7 @@
 
 My bilingual portfolio brings together my experience as a full-stack developer, the tools I work with, and personal projects in software, data and web development.
 
-[View the live portfolio](https://stella-petrescu-portfolio.vercel.app/)
+[View the live portfolio](https://stellapetrescu.com/)
 
 ![Desktop home page with the introduction, portrait and experience highlights](docs/screenshots/home-desktop.jpg)
 
@@ -20,10 +20,10 @@ My bilingual portfolio brings together my experience as a full-stack developer, 
 | Project | Overview |
 | --- | --- |
 | [The Cozy Pack](https://the-cozy-pack.vercel.app/en) | A trilingual dog care website with services, pricing and a booking request flow. |
-| [Sélène](https://stella-petrescu-portfolio.vercel.app/projects/selene) | Explore the eight phases of the Moon in an interactive bilingual observatory. |
-| [DataLens](https://stella-petrescu-portfolio.vercel.app/projects/datalens) | Inspect, clean and export CSV and Excel data. |
-| [OpsBoard](https://stella-petrescu-portfolio.vercel.app/projects/opsboard) | Track operational requests, ownership and team workloads in a browser-based demo. |
-| [Fantastic Beasts: The Crimes of Grindelwald](https://stella-petrescu-portfolio.vercel.app/projects/grindelwald) | An unofficial bilingual film companion with illustrated chapters and an interactive guide. |
+| [Sélène](https://stellapetrescu.com/projects/selene) | Explore the eight phases of the Moon in an interactive bilingual observatory. |
+| [DataLens](https://stellapetrescu.com/projects/datalens) | Inspect, clean and export CSV and Excel data. |
+| [OpsBoard](https://stellapetrescu.com/projects/opsboard) | Track operational requests, ownership and team workloads in a browser-based demo. |
+| [Fantastic Beasts: The Crimes of Grindelwald](https://stellapetrescu.com/projects/grindelwald) | An unofficial bilingual film companion with illustrated chapters and an interactive guide. |
 
 Each project has a case study and keyboard-accessible screenshot gallery. The home page includes a pausable skills orbit, scroll-triggered counters and experience dialogs. The Technical Toolkit offers search and category filters. The contact page offers email copying and profile links, and each résumé has a PDF preview and download.
 
@@ -78,6 +78,6 @@ The home cards and project pages share the catalog in `src/data/projects.ts`. To
 
 Import the Git repository with the Next.js preset, select Node.js 24.x and keep the default install and build commands. Vercel runs this as a Next.js project with image optimization.
 
-Set `SITE_URL` to the canonical production origin, including `https://` and without a path. If omitted, the portfolio uses `VERCEL_PROJECT_PRODUCTION_URL` when exposed, then falls back to the current public origin. Rebuild after changing it. Keep Vercel's system variables enabled so builds with `VERCEL_ENV=preview` emit `noindex` and an empty sitemap.
+Set `SITE_URL` to the canonical production origin, including `https://` and without a path. If omitted, the portfolio uses `https://stellapetrescu.com`. Rebuild after changing it. Keep Vercel's system variables enabled so builds with `VERCEL_ENV=preview` emit `noindex` and an empty sitemap.
 
 The résumé pages and PDF responses carry `noindex`. Recruiters can still open and download both documents directly.

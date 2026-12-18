@@ -5,8 +5,7 @@ import { isPreviewDeployment, portfolioName, publicPortfolioOrigin } from "./sit
 
 function productionOrigin() {
   const configured = process.env.SITE_URL?.trim();
-  const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-  const value = configured || (vercelDomain ? `https://${vercelDomain}` : publicPortfolioOrigin);
+  const value = configured || publicPortfolioOrigin;
 
   const url = URL.parse(value);
   if (!url || !["https:", "http:"].includes(url.protocol) || url.username || url.password ||
