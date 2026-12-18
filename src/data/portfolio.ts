@@ -14,7 +14,7 @@ export const portfolio = {
 };
 
 export const portfolioFrench = {
-  heroIntroduction: "Du développement web aux applications métier, j'aime créer des logiciels intuitifs, fiables et pensés pour celles et ceux qui les utilisent.",
+  heroIntroduction: "Je conçois et développe des sites web, des applications et des outils métier, de l’analyse des besoins à la mise en production.",
   about: [
     "Je suis développeuse logiciel. J’ai de l’expérience dans les applications métier et je m’intéresse particulièrement au développement web.",
     "Depuis plusieurs années, je développe de nouvelles fonctionnalités pour un ERP, j’interviens sur ses bases de données et j’accompagne les utilisateurs au quotidien.",

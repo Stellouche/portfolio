@@ -67,7 +67,7 @@ export const ui = {
     pdfLoading: "Chargement du CV…", pdfError: "Impossible d’afficher l’aperçu du CV.", pdfZoomIn: "Agrandir", pdfZoomOut: "Réduire",
     pdfFullscreen: "Plein écran", pdfExitFullscreen: "Quitter le plein écran", pdfPreview: "Aperçu du CV", pdfPages: "Nombre de pages",
     openPdf: "Ouvrir directement le PDF", downloadPdf: "Télécharger le PDF", resumeFallback: "Si l’aperçu ne s’affiche pas, vous pouvez ouvrir ou télécharger le PDF.",
-    heroEyebrow: "DÉVELOPPEMENT LOGICIEL & WEB", heroTitle: "Bonjour, je suis Stella.",
+    heroEyebrow: "DÉVELOPPEMENT LOGICIEL & WEB", heroTitle: "Moi, c’est Stella.",
     fullStackDeveloper: "Développeuse full-stack.", portraitAlt: "Portrait de Stella Petrescu",
     projectCount: "Projets et applications", remoteWork: "Télétravail",
     yearsOfExperience: "années d’expérience", softwareDevelopment: "Développement logiciel", remote: "Télétravail",
