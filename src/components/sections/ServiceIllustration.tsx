@@ -83,6 +83,16 @@ const diagrams = {
     <path d="m154 147 11-9 10 2 12-10 8 2 12-14m-9 0h9v9" stroke={cream} />
     <path d="M155 160h18m7 0h8" opacity=".73" />
   </>,
+  training: <>
+    <rect x="40" y="46" width="130" height="114" rx="8" fill={panel} />
+    <path d="M40 66h130m-116-10h3m5 0h3m5 0h3" opacity=".62" />
+    <path d="M55 84h17v18H55zm25 1h55m-55 8h35m-61 25h56m-56 10h47m-47 10h35" opacity=".72" />
+    <rect className="service-art-accent" x="121" y="82" width="100" height="87" rx="8" />
+    <path d="m137 116 34-15 34 15-34 15z" fill={background} stroke={cream} />
+    <path d="M150 123v15q21 13 42 0v-15m13-7v21" stroke={cream} />
+    <circle cx="205" cy="140" r="2" fill={cream} stroke="none" />
+    <path d="M158 154h26" opacity=".6" />
+  </>,
 } satisfies Record<ServiceId, React.ReactNode>;
 
 export default function ServiceIllustration({ id }: { id: ServiceId }) {

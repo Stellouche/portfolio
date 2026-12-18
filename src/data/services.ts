@@ -29,6 +29,11 @@ export const services = [
     en: ["Maintenance & improvements", "Resolving technical issues, improving performance and developing new features for existing applications.", "Maintenance · Optimization · Feature development"],
     fr: ["Maintenance & évolution", "Correction de problèmes techniques, optimisation et développement de nouvelles fonctionnalités pour vos applications existantes.", "Maintenance · Optimisation · Évolutions"],
   },
+  {
+    id: "training",
+    en: ["Training & Technical Guidance", "Personalized training, technical guidance and documentation to help you become confident and independent with your tools and applications."],
+    fr: ["Formation & accompagnement", "Formations personnalisées, accompagnement technique et documentation pour vous permettre de maîtriser vos outils et applications en toute autonomie."],
+  },
 ] as const;
 
 export type ServiceId = typeof services[number]["id"];
@@ -40,6 +45,8 @@ export const serviceLabels = {
     intro: "I design and develop digital solutions tailored to your needs, combining design, functionality and technical quality.",
     cta: "Have a project in mind? Let's talk.",
     previous: "Previous service", next: "Next service", drag: "Drag",
+    ownershipTitle: "Your project, your ownership.",
+    ownershipDescription: "You retain control of your project, with access to your source code, domain and hosting. I can also provide documentation and training so you can manage your solution independently.",
   },
   fr: {
     eyebrow: "DE L'IDÉE À LA RÉALISATION",
@@ -47,5 +54,7 @@ export const serviceLabels = {
     intro: "Je conçois et développe des solutions numériques adaptées à vos besoins, en associant design, fonctionnalité et qualité technique.",
     cta: "Un projet en tête ? Discutons-en.",
     previous: "Service précédent", next: "Service suivant", drag: "Glisser",
+    ownershipTitle: "Votre projet vous appartient.",
+    ownershipDescription: "Vous gardez le contrôle de votre projet et conservez l'accès à votre code source, à votre nom de domaine et à votre hébergement. Je peux également vous accompagner pour vous permettre de gérer votre solution en toute autonomie.",
   },
 } as const;

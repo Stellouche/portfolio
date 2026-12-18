@@ -15,6 +15,7 @@ export default function Services({ language }: { language: Language }) {
   const gesture = useRef<{ id: number; x: number; y: number; dragging: boolean } | null>(null);
   const suppressClick = useRef(false);
   const total = services.length;
+  const middle = Math.floor(total / 2);
 
   useEffect(() => {
     const root = section.current;
@@ -102,7 +103,7 @@ export default function Services({ language }: { language: Language }) {
               }
             }}>
             {services.map((service, index) => {
-              const distance = (index - active + total + 2) % total - 2;
+              const distance = (index - active + total + middle) % total - middle;
               const offset = { "--service-offset": distance, "--service-depth": Math.abs(distance) } as CSSProperties;
               return (
                 <button key={service.id} type="button" className="service-card" style={offset}
@@ -129,11 +130,15 @@ export default function Services({ language }: { language: Language }) {
               return <article key={service.id} data-selected={index === active} aria-hidden={index !== active}>
                 <h3>{title}</h3>
                 <p>{description}</p>
-                <p className="services-keywords">{keywords}</p>
+                {keywords && <p className="services-keywords">{keywords}</p>}
               </article>;
             })}
           </div>
         </div>
+      </div>
+      <div className="services-ownership">
+        <h3>{labels.ownershipTitle}</h3>
+        <p>{labels.ownershipDescription}</p>
       </div>
     </section>
   );

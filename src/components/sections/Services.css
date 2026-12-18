@@ -95,6 +95,13 @@
 .services-details h3 { margin-bottom: .35rem; color: var(--heading); font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 700; }
 .services-details p { max-width: 58ch; color: var(--muted); line-height: 1.6; }
 .services-details .services-keywords { margin-top: .6rem; color: var(--accent); font-size: .85rem; }
+.services-ownership {
+  margin-block-start: clamp(1.75rem, 3.5vw, 3rem);
+  padding-block-start: clamp(1rem, 2vw, 1.5rem);
+  border-block-start: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+}
+.services-ownership h3 { margin-bottom: .35rem; color: var(--accent); font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: 700; }
+.services-ownership p { max-width: 72ch; color: var(--muted); line-height: 1.65; }
 @keyframes services-enter { from { opacity: .35; translate: 0 12px; } to { opacity: 1; translate: 0; } }
 @media (prefers-reduced-motion: no-preference) {
   .services[data-services-visible] .services-intro { animation: services-enter .55s ease-out; }
